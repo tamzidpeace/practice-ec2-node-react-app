@@ -1,0 +1,16 @@
+# Use latest Node.js LTS (currently 20) Alpine image
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install build dependencies (optional)
+RUN apk add --no-cache git
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "start"]
